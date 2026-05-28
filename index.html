@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Math with Adil — Where Mathematics Becomes a Story. Explore the history of mathematics, famous mathematicians, Islamic Golden Age, and academic notes for Pakistani students."/>
+<meta name="keywords" content="mathematics, math blog, Islamic Golden Age math, matric math notes, intermediate math, BSc math, Pakistan math education, math history"/>
+<meta property="og:title" content="Math with Adil — Where Mathematics Becomes a Story"/>
+<meta property="og:description" content="Intelligent, inspiring mathematics education for students and curious minds worldwide."/>
+<title>Math with Adil — Where Mathematics Becomes a Story</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96F;
+  --gold-dim: #8A6A28;
+  --gold-glow: rgba(201,168,76,0.18);
+  --black: #0A0A0A;
+  --black-2: #111111;
+  --black-3: #161616;
+  --black-4: #1C1C1C;
+  --black-5: #222222;
+  --white: #F5F0E8;
+  --white-dim: #C8C0B0;
+  --white-faint: rgba(245,240,232,0.07);
+  --red-accent: #8B2020;
+  --surface: #141414;
+  --surface-2: #1A1A1A;
+  --border: rgba(201,168,76,0.15);
+  --border-bright: rgba(201,168,76,0.4);
+  --shadow-gold: 0 0 40px rgba(201,168,76,0.12);
+  --radius: 4px;
+  --radius-lg: 10px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --nav-h: 72px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-theme="light"] {
+  --black: #FAF8F4;
+  --black-2: #F2EFE9;
+  --black-3: #E8E4DC;
+  --black-4: #DDD8CE;
+  --black-5: #CCC6B8;
+  --white: #1A1710;
+  --white-dim: #4A4438;
+  --white-faint: rgba(26,23,16,0.05);
+  --surface: #EFECEA;
+  --surface-2: #E8E4DC;
+  --border: rgba(140,100,30,0.15);
+  --border-bright: rgba(140,100,30,0.4);
+  --shadow-gold: 0 0 40px rgba(140,100,30,0.08);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+::selection { background: var(--gold); color: var(--black); }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ============================================================
+   READING PROGRESS BAR
+   ============================================================ */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  transition: background var(--transition);
+}
+
+[data-theme="light"] nav { background: rgba(250,248,244,0.92); }
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo-symbol {
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold);
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-symbol::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, var(--gold-glow), transparent 70%);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-text .brand { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--white); letter-spacing: 0.01em; }
+.logo-text .sub { font-size: 10px; font-weight: 400; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--white-dim);
+  transition: color var(--transition);
+  position: relative;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-links .has-dropdown { position: relative; }
+
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 0;
+  min-width: 220px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--shadow-gold);
+  animation: dropIn 0.2s ease;
+}
+
+@keyframes dropIn { from { opacity:0; transform: translateX(-50%) translateY(-8px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+
+.nav-links .has-dropdown:hover .nav-dropdown { display: block; }
+
+.nav-dropdown a {
+  display: block;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--white-dim);
+  border-left: 2px solid transparent;
+  transition: all var(--transition);
+}
+
+.nav-dropdown a:hover { color: var(--gold); border-left-color: var(--gold); background: var(--white-faint); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-search {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--white-faint);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white-dim);
+  transition: all var(--transition);
+  font-size: 15px;
+}
+
+.btn-search:hover { border-color: var(--gold); color: var(--gold); }
+
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--white-faint);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white-dim);
+  transition: all var(--transition);
+  font-size: 16px;
+}
+
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-nav-cta {
+  padding: 9px 20px;
+  background: var(--gold);
+  color: var(--black);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+}
+
+.btn-nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 6px; cursor: pointer; }
+.hamburger span { width: 22px; height: 1.5px; background: var(--white); border-radius: 2px; transition: all var(--transition); }
+
+/* ============================================================
+   SEARCH OVERLAY
+   ============================================================ */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(20px);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 120px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.search-overlay.active { opacity: 1; pointer-events: all; }
+
+.search-box {
+  width: 100%;
+  max-width: 660px;
+  padding: 0 24px;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 16px;
+}
+
+.search-input-wrap span { font-size: 22px; color: var(--gold); }
+
+.search-input-wrap input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--white);
+  font-weight: 400;
+}
+
+.search-input-wrap input::placeholder { color: rgba(245,240,232,0.2); }
+
+.search-close {
+  font-size: 24px;
+  color: var(--white-dim);
+  cursor: pointer;
+  transition: color var(--transition);
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.search-close:hover { color: var(--gold); }
+
+.search-hints {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-hint {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--white-dim);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.search-hint:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 60px) 5% 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Geometric math pattern background */
+.hero-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.12; }
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 70%, rgba(201,168,76,0.04) 0%, transparent 60%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 30px; height: 1px; background: var(--gold-dim); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-title .line-1 { display: block; color: var(--white); }
+.hero-title .line-2 { display: block; color: var(--gold); font-style: italic; }
+
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 300;
+  color: var(--white-dim);
+  max-width: 560px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  padding: 16px 36px;
+  background: var(--gold);
+  color: var(--black);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 20px 50px rgba(201,168,76,0.3); }
+
+.btn-ghost {
+  padding: 16px 36px;
+  border: 1px solid var(--border-bright);
+  color: var(--white);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+  flex-wrap: wrap;
+}
+
+.stat-item { text-align: center; }
+.stat-number { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white-dim); margin-top: 6px; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--white-dim);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: bounce 2s ease infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+@keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+section { padding: 100px 5%; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--white-dim);
+  max-width: 540px;
+  line-height: 1.8;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.view-all {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap var(--transition);
+  flex-shrink: 0;
+}
+
+.view-all:hover { gap: 14px; }
+
+/* ============================================================
+   TICKER / MARQUEE
+   ============================================================ */
+.ticker {
+  background: var(--gold);
+  color: var(--black);
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-flex;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker-inner span {
+  padding: 0 32px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ticker-inner span::before { content: '◆  '; }
+
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============================================================
+   FEATURED ARTICLE (HERO CARD)
+   ============================================================ */
+.featured-section { background: var(--black-2); }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.featured-main {
+  grid-row: 1 / 3;
+  position: relative;
+  background: var(--black-3);
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.featured-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 60%, transparent 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1" fill="%23C9A84C" opacity="0.3"/><line x1="0" y1="30" x2="60" y2="30" stroke="%23C9A84C" stroke-width="0.3" opacity="0.15"/><line x1="30" y1="0" x2="30" y2="60" stroke="%23C9A84C" stroke-width="0.3" opacity="0.15"/></pattern></defs><rect width="400" height="520" fill="%23111"/><rect width="400" height="520" fill="url(%23p)"/><text x="200" y="200" text-anchor="middle" fill="%23C9A84C" opacity="0.1" font-size="200" font-family="serif">π</text></svg>');
+  background-size: cover;
+}
+
+.featured-main:hover .featured-image-bg { transform: scale(1.04); }
+
+.featured-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  position: relative;
+  width: fit-content;
+}
+
+.featured-main .article-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--white-dim);
+  position: relative;
+}
+
+.featured-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold-dim); }
+
+.featured-side {
+  background: var(--black-3);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.featured-side:first-of-type { border-bottom: 1px solid var(--border); }
+.featured-side:hover { background: var(--black-4); }
+
+.featured-side .article-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 12px 0 10px;
+}
+
+.featured-side p { font-size: 13px; color: var(--white-dim); line-height: 1.7; }
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+.categories-section { background: var(--black); }
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.category-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+
+.category-card:hover { border-color: var(--border-bright); transform: translateY(-4px); box-shadow: var(--shadow-gold); }
+.category-card:hover::before { transform: scaleX(1); }
+
+.cat-icon { font-size: 28px; margin-bottom: 12px; }
+.cat-name { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.cat-count { font-size: 11px; color: var(--white-dim); letter-spacing: 0.06em; }
+
+/* ============================================================
+   BLOG GRID
+   ============================================================ */
+.blog-section { background: var(--black-2); }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.article-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-card:hover { border-color: var(--border-bright); transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.4), var(--shadow-gold); }
+
+.card-image {
+  height: 180px;
+  background: var(--black-4);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  opacity: 0.15;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.article-card:hover .card-image-inner { transform: scale(1.1); opacity: 0.22; }
+
+.card-image-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(201,168,76,0.04) 20px, rgba(201,168,76,0.04) 21px);
+}
+
+.card-tag {
+  position: absolute;
+  top: 14px; left: 14px;
+  padding: 4px 10px;
+  background: rgba(10,10,10,0.85);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.card-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
+.card-excerpt { font-size: 13px; color: var(--white-dim); line-height: 1.7; flex: 1; }
+
+.card-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-date { font-size: 11px; color: var(--white-dim); letter-spacing: 0.04em; }
+.card-read { font-size: 11px; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; transition: gap var(--transition); }
+.article-card:hover .card-read { gap: 10px; }
+
+/* ============================================================
+   QUOTE BANNER
+   ============================================================ */
+.quote-banner {
+  background: var(--gold);
+  color: var(--black);
+  padding: 80px 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-banner::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: 5%;
+  font-family: var(--font-display);
+  font-size: 300px;
+  opacity: 0.06;
+  line-height: 1;
+  color: var(--black);
+}
+
+.quote-text {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.5vw, 44px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.3;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.quote-author {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ============================================================
+   MATH FACTS
+   ============================================================ */
+.facts-section { background: var(--black); }
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.fact-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  background: var(--surface);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.fact-card::after {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, var(--gold-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.fact-card:hover { border-color: var(--border-bright); }
+.fact-card:hover::after { opacity: 1; }
+
+.fact-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.fact-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.fact-body { font-size: 13px; color: var(--white-dim); line-height: 1.75; }
+
+/* ============================================================
+   ACADEMIC SECTION
+   ============================================================ */
+.academic-section { background: var(--black-2); }
+
+.academic-nav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.ac-tab {
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--white-dim);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: var(--font-body);
+}
+
+.ac-tab:hover { color: var(--white); }
+.ac-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.academic-panel { display: none; }
+.academic-panel.active { display: block; }
+
+.academic-level-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ac-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.ac-sidebar-title {
+  padding: 16px 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+  background: var(--black-4);
+}
+
+.ac-sidebar-list { list-style: none; }
+
+.ac-sidebar-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 20px;
+  font-size: 14px;
+  color: var(--white-dim);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+}
+
+.ac-sidebar-list li a:hover, .ac-sidebar-list li a.active {
+  color: var(--gold);
+  background: var(--white-faint);
+  padding-left: 26px;
+}
+
+.ac-sidebar-list li a span { font-size: 11px; color: var(--gold-dim); }
+
+.ac-content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ac-subject-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ac-subject-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ac-subject-meta {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--white-dim);
+}
+
+.ac-subject-meta span { display: flex; align-items: center; gap: 6px; }
+
+.ac-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.resource-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.resource-card:hover { border-color: var(--border-bright); transform: translateY(-3px); }
+
+.resource-icon { font-size: 24px; margin-bottom: 12px; }
+.resource-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.resource-desc { font-size: 12px; color: var(--white-dim); line-height: 1.6; }
+
+.resource-card .tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 10px;
+  background: var(--gold-glow);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chapter-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.chapter-list-header {
+  padding: 16px 24px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+  background: var(--black-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chapter-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+  cursor: pointer;
+  gap: 16px;
+}
+
+.chapter-item:last-child { border-bottom: none; }
+.chapter-item:hover { background: var(--white-faint); }
+
+.chapter-num {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.chapter-info { flex: 1; }
+.chapter-title { font-size: 14px; font-weight: 400; margin-bottom: 2px; }
+.chapter-sub { font-size: 11px; color: var(--white-dim); }
+
+.chapter-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 10px;
+  color: var(--white-dim);
+  letter-spacing: 0.04em;
+  transition: all var(--transition);
+}
+
+.chip:hover { border-color: var(--gold); color: var(--gold); }
+.chip.pdf { color: var(--gold); border-color: rgba(201,168,76,0.3); }
+
+/* ============================================================
+   ISLAMIC GOLDEN AGE
+   ============================================================ */
+.islamic-section { background: var(--black); position: relative; overflow: hidden; }
+
+.islamic-section::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><defs><pattern id="geom" width="80" height="80" patternUnits="userSpaceOnUse"><polygon points="40,0 80,40 40,80 0,40" fill="none" stroke="%23C9A84C" stroke-width="0.5" opacity="0.15"/><circle cx="40" cy="40" r="10" fill="none" stroke="%23C9A84C" stroke-width="0.5" opacity="0.2"/></pattern></defs><rect width="400" height="600" fill="url(%23geom)"/></svg>') center/cover;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.islamic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+
+.islamic-content .section-title { margin-bottom: 24px; }
+
+.islamic-lead {
+  font-size: 16px;
+  color: var(--white-dim);
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.mathematician-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mathematician-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.mathematician-card:hover { border-color: var(--border-bright); transform: translateX(8px); }
+
+.math-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--black);
+  flex-shrink: 0;
+}
+
+.math-info { flex: 1; }
+.math-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.math-era { font-size: 12px; color: var(--gold); margin-bottom: 4px; }
+.math-desc { font-size: 13px; color: var(--white-dim); line-height: 1.5; }
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.newsletter-section {
+  background: var(--black-3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.newsletter-inner {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.newsletter-icon { font-size: 40px; margin-bottom: 24px; }
+.newsletter-inner .section-title { margin-bottom: 12px; }
+.newsletter-inner p { font-size: 15px; color: var(--white-dim); margin-bottom: 40px; line-height: 1.8; }
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-input::placeholder { color: var(--white-dim); opacity: 0.5; }
+
+.newsletter-form .btn-primary { flex-shrink: 0; }
+
+.newsletter-note { font-size: 11px; color: var(--white-dim); margin-top: 16px; opacity: 0.6; }
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about-section { background: var(--black); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-badge {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.about-badge::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: rotate 20s linear infinite;
+}
+
+.about-badge::after {
+  content: '';
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-dim);
+  animation: rotate 30s linear infinite reverse;
+}
+
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.about-badge-inner {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--gold-dim), var(--black-4));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--gold-dim);
+}
+
+.about-badge-inner .symbol {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.about-badge-inner .label {
+  font-size: 11px;
+  color: var(--white-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.orbit-dot-1 { top: 10%; right: 15%; }
+.orbit-dot-2 { bottom: 15%; left: 10%; width: 6px; height: 6px; background: var(--gold-dim); }
+.orbit-dot-3 { top: 45%; left: -4px; width: 8px; height: 8px; }
+
+.about-text .section-title { margin-bottom: 24px; }
+.about-text p { font-size: 15px; color: var(--white-dim); line-height: 1.9; margin-bottom: 20px; }
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.value-icon { color: var(--gold); font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.value-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.value-desc { font-size: 12px; color: var(--white-dim); line-height: 1.6; }
+
+/* ============================================================
+   FUTURE COURSES TEASER
+   ============================================================ */
+.courses-section {
+  background: var(--black-2);
+  text-align: center;
+}
+
+.courses-inner { max-width: 700px; margin: 0 auto; }
+.coming-soon-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(139,32,32,0.2);
+  border: 1px solid rgba(139,32,32,0.4);
+  border-radius: 20px;
+  font-size: 11px;
+  color: #E07070;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.courses-teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+  text-align: left;
+}
+
+.course-teaser {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  opacity: 0.65;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-teaser::before {
+  content: 'SOON';
+  position: absolute;
+  top: 12px; right: 12px;
+  padding: 2px 8px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.course-icon { font-size: 28px; margin-bottom: 14px; }
+.course-title { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.course-desc { font-size: 12px; color: var(--white-dim); line-height: 1.6; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--black-3);
+  border-top: 1px solid var(--border);
+  padding: 80px 5% 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-brand .logo-text .brand { font-size: 20px; }
+.footer-brand p {
+  font-size: 13px;
+  color: var(--white-dim);
+  line-height: 1.8;
+  margin: 16px 0 24px;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.social-link {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--white-dim);
+  transition: all var(--transition);
+}
+
+.social-link:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+.footer-col h4 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: var(--white-dim); transition: color var(--transition); display: flex; align-items: center; gap: 8px; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-col ul li a::before { content: '→'; font-size: 11px; color: var(--gold-dim); }
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom p { font-size: 12px; color: var(--white-dim); }
+.footer-bottom .gold { color: var(--gold); }
+
+/* ============================================================
+   ARTICLE PAGE OVERLAY
+   ============================================================ */
+.article-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 500;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.article-overlay.open { transform: translateX(0); }
+
+.article-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 60px) 24px 100px;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 40px;
+  cursor: pointer;
+  transition: gap var(--transition);
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.article-back:hover { gap: 14px; }
+
+.article-page .article-tag { display: inline-block; padding: 4px 12px; background: var(--gold-glow); border: 1px solid var(--border); border-radius: 3px; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+
+.article-page h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.article-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.article-info span { font-size: 12px; color: var(--white-dim); display: flex; align-items: center; gap: 6px; }
+.article-info .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-bright); }
+
+.article-body { font-size: 17px; line-height: 1.9; color: var(--white-dim); }
+.article-body h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--white); margin: 48px 0 20px; }
+.article-body h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin: 36px 0 16px; }
+.article-body p { margin-bottom: 24px; }
+.article-body .highlight { border-left: 3px solid var(--gold); padding-left: 24px; font-style: italic; font-family: var(--font-display); font-size: 20px; color: var(--white); margin: 40px 0; }
+.article-body .formula {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--gold);
+  margin: 32px 0;
+  text-align: center;
+}
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--black-2);
+  z-index: 1500;
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  padding: calc(var(--nav-h) + 24px) 5% 40px;
+  overflow-y: auto;
+}
+
+.mobile-nav.open { transform: translateY(0); }
+
+.mobile-nav-links { list-style: none; }
+.mobile-nav-links li { border-bottom: 1px solid var(--border); }
+.mobile-nav-links li a {
+  display: block;
+  padding: 18px 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white-dim);
+  transition: color var(--transition);
+}
+
+.mobile-nav-links li a:hover { color: var(--gold); }
+
+.mobile-nav-sub { padding-left: 16px; }
+.mobile-nav-sub a { font-family: var(--font-body); font-size: 15px; padding: 10px 0; font-weight: 400; }
+
+/* ============================================================
+   ANIMATIONS / INTERSECTION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+  .facts-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .featured-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .featured-main { grid-row: auto; min-height: 360px; }
+  .featured-side { border-left: none; }
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  .academic-level-grid { grid-template-columns: 1fr; }
+  .ac-sidebar { position: relative; top: 0; }
+  .ac-resources-grid { grid-template-columns: repeat(2, 1fr); }
+  .islamic-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { display: none; }
+  .courses-teaser-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  section { padding: 70px 5%; }
+  .nav-links, .btn-nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .facts-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .newsletter-form { flex-direction: column; }
+  .hero-stats { gap: 32px; }
+  .ac-resources-grid { grid-template-columns: 1fr; }
+  .chapter-actions { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showHome()">
+    <div class="logo-symbol">A</div>
+    <div class="logo-text">
+      <span class="brand">Math with Adil</span>
+      <span class="sub">Where Math Becomes a Story</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showHome();return false;">Home</a></li>
+    <li class="has-dropdown">
+      <a href="#blog">Blog ▾</a>
+      <div class="nav-dropdown">
+        <a href="#">History of Mathematics</a>
+        <a href="#">Famous Mathematicians</a>
+        <a href="#">Algebra & Number Theory</a>
+        <a href="#">Geometry & Calculus</a>
+        <a href="#">Islamic Golden Age</a>
+        <a href="#">Real-Life Math</a>
+        <a href="#">AI & Mathematics</a>
+        <a href="#">Mathematical Stories</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="#academics">Academics ▾</a>
+      <div class="nav-dropdown">
+        <a href="#">9th Class Mathematics</a>
+        <a href="#">10th Class Mathematics</a>
+        <a href="#">1st Year Mathematics</a>
+        <a href="#">2nd Year Mathematics</a>
+        <a href="#">BSc Mathematics</a>
+        <a href="#">MSc Mathematics</a>
+      </div>
+    </li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-search" onclick="toggleSearch()" title="Search">🔍</button>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">☀️</button>
+    <a href="#newsletter" class="btn-nav-cta">Subscribe</a>
+    <div class="hamburger" onclick="toggleMobileNav()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <ul class="mobile-nav-links">
+    <li><a href="#" onclick="toggleMobileNav();showHome()">Home</a></li>
+    <li>
+      <a href="#blog" onclick="toggleMobileNav()">Blog</a>
+      <ul class="mobile-nav-sub">
+        <li><a href="#">History of Mathematics</a></li>
+        <li><a href="#">Famous Mathematicians</a></li>
+        <li><a href="#">Islamic Golden Age</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#academics" onclick="toggleMobileNav()">Academics</a>
+      <ul class="mobile-nav-sub">
+        <li><a href="#">Matric (9th & 10th)</a></li>
+        <li><a href="#">Intermediate (11th & 12th)</a></li>
+        <li><a href="#">BSc Mathematics</a></li>
+        <li><a href="#">MSc Mathematics</a></li>
+      </ul>
+    </li>
+    <li><a href="#about" onclick="toggleMobileNav()">About</a></li>
+    <li><a href="#newsletter" onclick="toggleMobileNav()">Newsletter</a></li>
+  </ul>
+</div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="text" placeholder="Search articles, topics, mathematicians…" id="searchInput" autofocus/>
+      <button class="search-close" onclick="toggleSearch()">✕</button>
+    </div>
+    <div class="search-hints">
+      <span class="search-hint" onclick="doSearch(this)">Al-Khwarizmi</span>
+      <span class="search-hint" onclick="doSearch(this)">Algebra history</span>
+      <span class="search-hint" onclick="doSearch(this)">9th class notes</span>
+      <span class="search-hint" onclick="doSearch(this)">Fibonacci sequence</span>
+      <span class="search-hint" onclick="doSearch(this)">Calculus basics</span>
+      <span class="search-hint" onclick="doSearch(this)">Past papers</span>
+      <span class="search-hint" onclick="doSearch(this)">Islamic Golden Age</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN SITE
+     ============================================================ -->
+<div id="mainSite">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <canvas id="mathCanvas"></canvas>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mathematics · History · Inspiration</div>
+
+    <h1 class="hero-title">
+      <span class="line-1">Where Mathematics</span>
+      <span class="line-2">Becomes a Story</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Explore the beauty, history, and wonder of mathematics — from ancient Islamic scholars to modern AI, written for curious minds everywhere.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#blog" class="btn-primary">Start Reading →</a>
+      <a href="#academics" class="btn-ghost">📚 Pakistani Students</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">200+</div>
+        <div class="stat-label">Articles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Academic Levels</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Curiosity</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span>History of Mathematics</span>
+    <span>Islamic Golden Age</span>
+    <span>Al-Khwarizmi — Father of Algebra</span>
+    <span>9th Class Math Notes</span>
+    <span>Famous Mathematicians</span>
+    <span>Real-Life Applications</span>
+    <span>Mind-Blowing Math Facts</span>
+    <span>Matric Past Papers</span>
+    <span>Euler's Identity</span>
+    <span>BSc Mathematics Notes</span>
+    <span>History of Mathematics</span>
+    <span>Islamic Golden Age</span>
+    <span>Al-Khwarizmi — Father of Algebra</span>
+    <span>9th Class Math Notes</span>
+    <span>Famous Mathematicians</span>
+    <span>Real-Life Applications</span>
+    <span>Mind-Blowing Math Facts</span>
+    <span>Matric Past Papers</span>
+    <span>Euler's Identity</span>
+    <span>BSc Mathematics Notes</span>
+  </div>
+</div>
+
+<!-- FEATURED ARTICLES -->
+<section class="featured-section" id="blog">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Featured</div>
+      <h2 class="section-title">Editor's Picks</h2>
+    </div>
+    <a href="#" class="view-all">All Articles →</a>
+  </div>
+
+  <div class="featured-grid reveal">
+    <div class="featured-main" onclick="openArticle('algebra')">
+      <div class="featured-tag">Islamic Golden Age</div>
+      <h2 class="article-title">Al-Khwarizmi: The Man Who Gave the World Algebra</h2>
+      <div class="featured-meta">
+        <span>May 2025</span>
+        <span class="dot"></span>
+        <span>8 min read</span>
+        <span class="dot"></span>
+        <span>By Adil</span>
+      </div>
+    </div>
+
+    <div class="featured-side" onclick="openArticle('euler')">
+      <div class="featured-tag">Famous Mathematicians</div>
+      <h3 class="article-title">Euler's Identity: The Most Beautiful Equation in Mathematics</h3>
+      <p>Why e^iπ + 1 = 0 continues to astound mathematicians five centuries later.</p>
+    </div>
+
+    <div class="featured-side" onclick="openArticle('zero')">
+      <div class="featured-tag">History</div>
+      <h3 class="article-title">The Invention of Zero: A Revolution That Changed Everything</h3>
+      <p>How Indian and Islamic scholars gave humanity the concept of nothing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Explore</div>
+      <h2 class="section-title">Browse by Category</h2>
+    </div>
+  </div>
+
+  <div class="categories-grid reveal">
+    <div class="category-card">
+      <div class="cat-icon">📜</div>
+      <div class="cat-name">History of Math</div>
+      <div class="cat-count">24 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🧙</div>
+      <div class="cat-name">Famous Mathematicians</div>
+      <div class="cat-count">18 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🕌</div>
+      <div class="cat-name">Islamic Golden Age</div>
+      <div class="cat-count">15 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">📐</div>
+      <div class="cat-name">Geometry</div>
+      <div class="cat-count">12 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">∫</div>
+      <div class="cat-name">Calculus</div>
+      <div class="cat-count">10 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🔢</div>
+      <div class="cat-name">Number Theory</div>
+      <div class="cat-count">9 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🌍</div>
+      <div class="cat-name">Real-Life Math</div>
+      <div class="cat-count">16 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">📖</div>
+      <div class="cat-name">Math Stories</div>
+      <div class="cat-count">11 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🤖</div>
+      <div class="cat-name">AI & Mathematics</div>
+      <div class="cat-count">8 articles</div>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">x²</div>
+      <div class="cat-name">Algebra</div>
+      <div class="cat-count">14 articles</div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST BLOG POSTS -->
+<section class="blog-section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Latest</div>
+      <h2 class="section-title">Recent Articles</h2>
+      <p class="section-subtitle">Thoughtfully written for curious minds — from school students to lifelong learners.</p>
+    </div>
+    <a href="#" class="view-all">All Posts →</a>
+  </div>
+
+  <div class="blog-grid reveal">
+    <div class="article-card" onclick="openArticle('fibonacci')">
+      <div class="card-image">
+        <div class="card-image-pattern"></div>
+        <div class="card-image-inner">φ</div>
+        <span class="card-tag">Number Theory</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">The Golden Ratio: How Nature Uses Mathematics</h3>
+        <p class="card-excerpt">From sunflower spirals to the Parthenon — the golden ratio φ appears everywhere in nature and art in breathtaking ways.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">May 18, 2025</span>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+
+    <div class="article-card" onclick="openArticle('ibn-haytham')">
+      <div class="card-image">
+        <div class="card-image-pattern"></div>
+        <div class="card-image-inner">👁</div>
+        <span class="card-tag">Islamic Golden Age</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Ibn al-Haytham: The Father of Modern Optics</h3>
+        <p class="card-excerpt">How an 11th-century Muslim mathematician invented the scientific method and revolutionized our understanding of light.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">May 12, 2025</span>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+
+    <div class="article-card" onclick="openArticle('infinity')">
+      <div class="card-image">
+        <div class="card-image-pattern"></div>
+        <div class="card-image-inner">∞</div>
+        <span class="card-tag">Math Stories</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Hilbert's Hotel: A Paradox That Breaks Your Brain</h3>
+        <p class="card-excerpt">Imagine a hotel with infinitely many rooms — all occupied. Can you still fit a new guest? The answer will challenge everything you know.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">May 5, 2025</span>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+
+    <div class="article-card" onclick="openArticle('pythagoras')">
+      <div class="card-image">
+        <div class="card-image-pattern"></div>
+        <div class="card-image-inner">△</div>
+        <span class="card-tag">History</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Pythagoras: The Mathematician Who Heard Music in Numbers</h3>
+        <p class="card-excerpt">The story of the man behind the most famous theorem — and his strange, mystical beliefs about the music of the cosmos.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">Apr 28, 2025</span>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+
+    <div class="article-card" onclick="openArticle('prime')">
+      <div class="card-image">
+        <div class="card-image-pattern"></div>
+        <div class="card-image-inner">ℙ</div>
+        <span class="card-tag">Number Theory</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Prime Numbers: The Atoms of Mathematics</h3>
+        <p class="card-excerpt">Why do primes fascinate mathematicians more than any other numbers? And what do they have to do with internet security?</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">Apr 20, 2025</span>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+
+    <div class="article-card" onclick="openArticle('ai-math')">
+      <div class="card-image">
+        <div class="card-image-pattern"></div>
+        <div class="card-image-inner">🤖</div>
+        <span class="card-tag">AI & Mathematics</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">How AI Uses Linear Algebra to See the World</h3>
+        <p class="card-excerpt">Every image an AI sees, every word it understands — underneath it all is matrices, vectors, and the elegant language of linear algebra.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">Apr 14, 2025</span>
+        <span class="card-read">Read →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<div class="quote-banner">
+  <p class="quote-text">"Mathematics is not about numbers, equations, computations, or algorithms: it is about understanding."</p>
+  <p class="quote-author">— William Paul Thurston, Mathematician</p>
+</div>
+
+<!-- MIND-BLOWING FACTS -->
+<section class="facts-section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Did You Know?</div>
+      <h2 class="section-title">Mind-Blowing Math Facts</h2>
+    </div>
+  </div>
+
+  <div class="facts-grid reveal">
+    <div class="fact-card">
+      <div class="fact-number">FACT_001</div>
+      <h3 class="fact-title">The Infinite Prime Numbers</h3>
+      <p class="fact-body">Euclid proved in 300 BCE that there are infinitely many prime numbers — and his elegant proof still stands 2,300 years later. There is no largest prime.</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_002</div>
+      <h3 class="fact-title">Zero Was Invented Twice</h3>
+      <p class="fact-body">The concept of zero was independently developed by the Babylonians, Indian mathematicians (Brahmagupta, 628 CE), and transmitted to Europe by Islamic scholars.</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_003</div>
+      <h3 class="fact-title">A Googol vs the Universe</h3>
+      <p class="fact-body">A googol is 10¹⁰⁰. The estimated number of atoms in the observable universe is roughly 10⁸⁰ — far less than a googol. The universe is small by mathematical standards.</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_004</div>
+      <h3 class="fact-title">The Most Beautiful Equation</h3>
+      <p class="fact-body">Euler's Identity — e^(iπ) + 1 = 0 — connects five fundamental constants of mathematics in a single breathtaking equation, called "the most beautiful in math."</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_005</div>
+      <h3 class="fact-title">Benford's Law</h3>
+      <p class="fact-body">In real-world datasets, about 30% of leading digits are 1, not the 11% you'd expect by chance. This law is used to detect financial fraud worldwide.</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_006</div>
+      <h3 class="fact-title">The Monty Hall Problem</h3>
+      <p class="fact-body">Switch the door and you double your chance of winning. This counterintuitive probability puzzle stumped thousands of mathematicians when it was first published.</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_007</div>
+      <h3 class="fact-title">Pi in the Bible?</h3>
+      <p class="fact-body">1 Kings 7:23 describes a circular vessel as having a circumference of 30 cubits and diameter of 10 — implying π = 3. Mathematically imprecise, historically fascinating.</p>
+    </div>
+    <div class="fact-card">
+      <div class="fact-number">FACT_008</div>
+      <h3 class="fact-title">Al-Khwarizmi's Legacy</h3>
+      <p class="fact-body">The word "algorithm" comes from the Latin form of Al-Khwarizmi's name. The word "algebra" comes from his book "Al-Kitab al-mukhtasar fi hisab al-jabr."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMIC SECTION -->
+<section class="academic-section" id="academics">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Pakistani Students</div>
+      <h2 class="section-title">Academic Notes & Resources</h2>
+      <p class="section-subtitle">Chapter-wise notes, solved exercises, past papers, formulas, and MCQs — all organized for your exam success.</p>
+    </div>
+  </div>
+
+  <div class="academic-nav reveal">
+    <button class="ac-tab active" onclick="switchAcTab(this,'matric')">📘 Matric</button>
+    <button class="ac-tab" onclick="switchAcTab(this,'inter')">📗 Intermediate</button>
+    <button class="ac-tab" onclick="switchAcTab(this,'bsc')">📙 BSc Mathematics</button>
+    <button class="ac-tab" onclick="switchAcTab(this,'msc')">📕 MSc Mathematics</button>
+  </div>
+
+  <!-- MATRIC PANEL -->
+  <div class="academic-panel active" id="panel-matric">
+    <div class="academic-level-grid">
+      <div class="ac-sidebar">
+        <div class="ac-sidebar-title">Matric Classes</div>
+        <ul class="ac-sidebar-list">
+          <li><a href="#" class="active" onclick="return false;">9th Class Mathematics <span>10 ch</span></a></li>
+          <li><a href="#" onclick="return false;">10th Class Mathematics <span>13 ch</span></a></li>
+        </ul>
+      </div>
+
+      <div class="ac-content-area">
+        <div class="ac-subject-header">
+          <div>
+            <h3 class="ac-subject-title">9th Class Mathematics</h3>
+            <div class="ac-subject-meta">
+              <span>📚 Punjab Textbook Board</span>
+              <span>📋 10 Chapters</span>
+              <span>⭐ Most Popular</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ac-resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">📝</div>
+            <div class="resource-name">Solved Notes</div>
+            <div class="resource-desc">Complete chapter-wise solved notes with all exercises fully worked out.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">📄</div>
+            <div class="resource-name">Past Papers</div>
+            <div class="resource-desc">10 years of past board papers with solutions for all Punjab boards.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">❓</div>
+            <div class="resource-name">MCQ Bank</div>
+            <div class="resource-desc">500+ multiple choice questions with answers, chapter-wise categorized.</div>
+            <span class="tag">Interactive</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🔢</div>
+            <div class="resource-name">Formula Sheet</div>
+            <div class="resource-desc">All important formulas organized by chapter for quick revision.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">⭐</div>
+            <div class="resource-name">Important Questions</div>
+            <div class="resource-desc">Predicted important questions based on past papers analysis.</div>
+            <span class="tag">Updated 2025</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">📖</div>
+            <div class="resource-name">Syllabus</div>
+            <div class="resource-desc">Complete official syllabus with chapter breakdown and marks distribution.</div>
+            <span class="tag">Official</span>
+          </div>
+        </div>
+
+        <div class="chapter-list">
+          <div class="chapter-list-header">
+            <span>Chapter-wise Breakdown</span>
+            <span style="color:var(--white-dim);font-size:12px;font-weight:400;">10 Chapters</span>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">01</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Matrices and Determinants</div>
+              <div class="chapter-sub">Types of matrices, operations, determinants, adjoint, inverse</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">02</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Real and Complex Numbers</div>
+              <div class="chapter-sub">Properties of real numbers, complex number operations, Argand diagram</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">03</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Logarithms</div>
+              <div class="chapter-sub">Laws of logarithms, natural log, applications, antilogarithms</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">04</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Algebraic Expressions and Algebraic Formulas</div>
+              <div class="chapter-sub">Polynomials, factorization, algebraic identities, surds</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">05</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Factorization</div>
+              <div class="chapter-sub">Remainder theorem, factor theorem, complete factorization methods</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">06</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Algebraic Manipulation</div>
+              <div class="chapter-sub">HCF, LCM of polynomials, basic operations on fractions</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">07</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Linear Equations and Inequalities</div>
+              <div class="chapter-sub">One-variable equations, simultaneous equations, inequalities, graphing</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">08</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Linear Graphs and Their Applications</div>
+              <div class="chapter-sub">Cartesian plane, slope, intercepts, real-life graphs</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">09</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Introduction to Coordinate Geometry</div>
+              <div class="chapter-sub">Distance formula, section formula, midpoint formula, collinearity</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+          <div class="chapter-item">
+            <div class="chapter-num">10</div>
+            <div class="chapter-info">
+              <div class="chapter-title">Congruent Triangles</div>
+              <div class="chapter-sub">Congruence postulates, proofs, applications in geometry</div>
+            </div>
+            <div class="chapter-actions">
+              <span class="chip pdf">📄 Notes</span>
+              <span class="chip">MCQs</span>
+              <span class="chip">Exercises</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERMEDIATE PANEL -->
+  <div class="academic-panel" id="panel-inter">
+    <div class="academic-level-grid">
+      <div class="ac-sidebar">
+        <div class="ac-sidebar-title">Intermediate Classes</div>
+        <ul class="ac-sidebar-list">
+          <li><a href="#" class="active" onclick="return false;">1st Year Math (Part I) <span>14 ch</span></a></li>
+          <li><a href="#" onclick="return false;">2nd Year Math (Part II) <span>10 ch</span></a></li>
+        </ul>
+      </div>
+
+      <div class="ac-content-area">
+        <div class="ac-subject-header">
+          <div>
+            <h3 class="ac-subject-title">1st Year Mathematics (FSc Part I)</h3>
+            <div class="ac-subject-meta">
+              <span>📚 Punjab Textbook Board</span>
+              <span>📋 14 Chapters</span>
+              <span>🎯 Board Exam Focus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ac-resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">📝</div>
+            <div class="resource-name">Solved Notes</div>
+            <div class="resource-desc">Fully solved exercises with step-by-step methodology.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">📄</div>
+            <div class="resource-name">Past Papers</div>
+            <div class="resource-desc">Solved past papers from all major Punjab boards, 2015–2024.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🔢</div>
+            <div class="resource-name">Formula Booklet</div>
+            <div class="resource-desc">Comprehensive formula sheet covering all chapters and topics.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">❓</div>
+            <div class="resource-name">MCQ Practice</div>
+            <div class="resource-desc">800+ MCQs with detailed solutions and chapter-wise organization.</div>
+            <span class="tag">Interactive</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">⭐</div>
+            <div class="resource-name">Short Questions</div>
+            <div class="resource-desc">Important short and long questions with model answers.</div>
+            <span class="tag">Exam Ready</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🗺</div>
+            <div class="resource-name">Syllabus Map</div>
+            <div class="resource-desc">Topic-wise marks distribution and exam pattern analysis.</div>
+            <span class="tag">2025 Updated</span>
+          </div>
+        </div>
+
+        <div class="chapter-list">
+          <div class="chapter-list-header">
+            <span>Chapter-wise Breakdown</span>
+            <span style="color:var(--white-dim);font-size:12px;font-weight:400;">14 Chapters</span>
+          </div>
+          <div class="chapter-item"><div class="chapter-num">01</div><div class="chapter-info"><div class="chapter-title">Number Systems</div><div class="chapter-sub">Real, rational, irrational numbers; sets and properties</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">02</div><div class="chapter-info"><div class="chapter-title">Sets, Functions and Groups</div><div class="chapter-sub">Set operations, functions, types, group theory basics</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">03</div><div class="chapter-info"><div class="chapter-title">Matrices and Determinants</div><div class="chapter-sub">Matrix algebra, inverse, Cramer's rule, systems of equations</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">04</div><div class="chapter-info"><div class="chapter-title">Quadratic Equations</div><div class="chapter-sub">Nature of roots, Vieta's formulas, synthetic division</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">05</div><div class="chapter-info"><div class="chapter-title">Partial Fractions</div><div class="chapter-sub">Decomposition into partial fractions, all four standard cases</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">06</div><div class="chapter-info"><div class="chapter-title">Sequences and Series</div><div class="chapter-sub">AP, GP, HP; convergence, summation formulas</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">07</div><div class="chapter-info"><div class="chapter-title">Permutation, Combination and Probability</div><div class="chapter-sub">Counting principles, binomial theorem, probability</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">08–14</div><div class="chapter-info"><div class="chapter-title">Trigonometry & Analytic Geometry</div><div class="chapter-sub">Trigonometric functions, identities, equations, circles, parabolas, ellipses</div></div><div class="chapter-actions"><span class="chip pdf">📄</span><span class="chip">MCQ</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BSc PANEL -->
+  <div class="academic-panel" id="panel-bsc">
+    <div class="academic-level-grid">
+      <div class="ac-sidebar">
+        <div class="ac-sidebar-title">BSc Subjects</div>
+        <ul class="ac-sidebar-list">
+          <li><a href="#" class="active" onclick="return false;">Calculus I & II <span>Core</span></a></li>
+          <li><a href="#" onclick="return false;">Linear Algebra <span>Core</span></a></li>
+          <li><a href="#" onclick="return false;">Real Analysis <span>Core</span></a></li>
+          <li><a href="#" onclick="return false;">Differential Equations <span>Core</span></a></li>
+          <li><a href="#" onclick="return false;">Abstract Algebra <span>Core</span></a></li>
+          <li><a href="#" onclick="return false;">Complex Analysis <span>Year 3</span></a></li>
+          <li><a href="#" onclick="return false;">Numerical Analysis <span>Year 3</span></a></li>
+          <li><a href="#" onclick="return false;">Statistics & Probability <span>Year 2</span></a></li>
+          <li><a href="#" onclick="return false;">Vector Calculus <span>Year 2</span></a></li>
+          <li><a href="#" onclick="return false;">Mechanics <span>Year 2</span></a></li>
+        </ul>
+      </div>
+
+      <div class="ac-content-area">
+        <div class="ac-subject-header">
+          <div>
+            <h3 class="ac-subject-title">BSc Mathematics — Full Programme</h3>
+            <div class="ac-subject-meta">
+              <span>🎓 University Level</span>
+              <span>📋 3–4 Year Programme</span>
+              <span>🏛 Pakistan Universities</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ac-resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">📐</div>
+            <div class="resource-name">Calculus Notes</div>
+            <div class="resource-desc">Limits, differentiation, integration, multivariate calculus — complete coverage.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🔲</div>
+            <div class="resource-name">Linear Algebra</div>
+            <div class="resource-desc">Vector spaces, linear maps, eigenvalues, inner products — fully solved.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">ℝ</div>
+            <div class="resource-name">Real Analysis</div>
+            <div class="resource-desc">Sequences, series, continuity, differentiation — rigorous proofs included.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">∂</div>
+            <div class="resource-name">Differential Equations</div>
+            <div class="resource-desc">ODE methods, Laplace transforms, systems of equations, applications.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🔬</div>
+            <div class="resource-name">Abstract Algebra</div>
+            <div class="resource-desc">Groups, rings, fields, homomorphisms, Galois theory introduction.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">📊</div>
+            <div class="resource-name">Past Papers</div>
+            <div class="resource-desc">University exam papers with solutions, year-wise for major universities.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+        </div>
+
+        <div class="chapter-list">
+          <div class="chapter-list-header"><span>Year 1 — Core Subjects</span></div>
+          <div class="chapter-item"><div class="chapter-num">Y1</div><div class="chapter-info"><div class="chapter-title">Calculus I — Differentiation</div><div class="chapter-sub">Limits, continuity, derivatives, chain rule, implicit differentiation</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">Y1</div><div class="chapter-info"><div class="chapter-title">Calculus II — Integration</div><div class="chapter-sub">Indefinite/definite integrals, techniques, applications, improper integrals</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">Y1</div><div class="chapter-info"><div class="chapter-title">Linear Algebra</div><div class="chapter-sub">Systems of equations, matrices, determinants, vector spaces, linear independence</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">Y2</div><div class="chapter-info"><div class="chapter-title">Real Analysis I</div><div class="chapter-sub">Real number system, sequences, series convergence, Cauchy sequences</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">Y2</div><div class="chapter-info"><div class="chapter-title">Ordinary Differential Equations</div><div class="chapter-sub">First-order, second-order ODEs, power series, Laplace transform methods</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">Y3</div><div class="chapter-info"><div class="chapter-title">Abstract Algebra</div><div class="chapter-sub">Group theory, rings, fields, quotient structures, isomorphism theorems</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">Y3</div><div class="chapter-info"><div class="chapter-title">Complex Analysis</div><div class="chapter-sub">Analytic functions, Cauchy-Riemann equations, contour integration, residues</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MSc PANEL -->
+  <div class="academic-panel" id="panel-msc">
+    <div class="academic-level-grid">
+      <div class="ac-sidebar">
+        <div class="ac-sidebar-title">MSc Subjects</div>
+        <ul class="ac-sidebar-list">
+          <li><a href="#" class="active" onclick="return false;">Functional Analysis <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Topology <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Partial Differential Eq. <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Mathematical Statistics <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Number Theory <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Differential Geometry <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Measure Theory <span>Adv</span></a></li>
+          <li><a href="#" onclick="return false;">Optimization Theory <span>Adv</span></a></li>
+        </ul>
+      </div>
+
+      <div class="ac-content-area">
+        <div class="ac-subject-header">
+          <div>
+            <h3 class="ac-subject-title">MSc Mathematics — Advanced Programme</h3>
+            <div class="ac-subject-meta">
+              <span>🎓 Postgraduate Level</span>
+              <span>📋 2 Year Programme</span>
+              <span>🔬 Research Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ac-resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">𝔽</div>
+            <div class="resource-name">Functional Analysis</div>
+            <div class="resource-desc">Banach spaces, Hilbert spaces, operators, spectral theory — complete notes.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🌐</div>
+            <div class="resource-name">Topology</div>
+            <div class="resource-desc">Point-set topology, compactness, connectedness, homeomorphisms.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">∂²</div>
+            <div class="resource-name">Partial Diff. Equations</div>
+            <div class="resource-desc">Heat, wave, Laplace equations — separation of variables, Fourier series.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">σ</div>
+            <div class="resource-name">Measure Theory</div>
+            <div class="resource-desc">Lebesgue measure, integration, L^p spaces, Radon-Nikodym theorem.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">ℕ</div>
+            <div class="resource-name">Number Theory</div>
+            <div class="resource-desc">Analytic number theory, Riemann zeta function, prime distribution.</div>
+            <span class="tag">PDF Available</span>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">📑</div>
+            <div class="resource-name">Thesis Guidance</div>
+            <div class="resource-desc">Research methodology, paper writing, LaTeX templates for MSc thesis.</div>
+            <span class="tag">Research</span>
+          </div>
+        </div>
+
+        <div class="chapter-list">
+          <div class="chapter-list-header"><span>Semester-wise Subjects</span></div>
+          <div class="chapter-item"><div class="chapter-num">S1</div><div class="chapter-info"><div class="chapter-title">Functional Analysis</div><div class="chapter-sub">Normed spaces, Banach and Hilbert spaces, bounded linear operators</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">S1</div><div class="chapter-info"><div class="chapter-title">Topology</div><div class="chapter-sub">Topological spaces, separation axioms, compactness, connectedness</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">S1</div><div class="chapter-info"><div class="chapter-title">Advanced Real Analysis</div><div class="chapter-sub">Measure theory, Lebesgue integration, convergence theorems</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">S2</div><div class="chapter-info"><div class="chapter-title">Partial Differential Equations</div><div class="chapter-sub">Classification, characteristics, Green's functions, distributions</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">S2</div><div class="chapter-info"><div class="chapter-title">Number Theory</div><div class="chapter-sub">Diophantine equations, analytic methods, modular forms, L-functions</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">S3</div><div class="chapter-info"><div class="chapter-title">Differential Geometry</div><div class="chapter-sub">Curves, surfaces, curvature, geodesics, Gauss-Bonnet theorem</div></div><div class="chapter-actions"><span class="chip pdf">📄</span></div></div>
+          <div class="chapter-item"><div class="chapter-num">S4</div><div class="chapter-info"><div class="chapter-title">Research Project / Thesis</div><div class="chapter-sub">Original research under supervisor guidance, dissertation writing</div></div><div class="chapter-actions"><span class="chip">Research</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISLAMIC GOLDEN AGE -->
+<section class="islamic-section">
+  <div class="islamic-grid">
+    <div class="islamic-content reveal">
+      <div class="section-label">1200 Years of Brilliance</div>
+      <h2 class="section-title">The Islamic Golden Age of Mathematics</h2>
+      <p class="islamic-lead">
+        From the 8th to the 14th century, Muslim scholars in Baghdad, Cordoba, Cairo, and Samarkand preserved, translated, and dramatically advanced the mathematical knowledge of ancient Greece, Persia, and India — giving the world algebra, trigonometry, optics, and the number zero.
+      </p>
+      <a href="#" class="btn-primary">Explore the Golden Age →</a>
+    </div>
+
+    <div class="mathematician-cards reveal">
+      <div class="mathematician-card">
+        <div class="math-avatar">خ</div>
+        <div class="math-info">
+          <div class="math-era">780 – 850 CE · Baghdad</div>
+          <div class="math-name">Al-Khwarizmi</div>
+          <div class="math-desc">Father of Algebra. His treatise gave us the word "algebra" (al-jabr) and revolutionized mathematics permanently.</div>
+        </div>
+      </div>
+      <div class="mathematician-card">
+        <div class="math-avatar">ه</div>
+        <div class="math-info">
+          <div class="math-era">965 – 1040 CE · Basra</div>
+          <div class="math-name">Ibn al-Haytham (Alhazen)</div>
+          <div class="math-desc">Father of Optics and pioneer of the scientific method. Solved the "Alhazen problem" using conic sections.</div>
+        </div>
+      </div>
+      <div class="mathematician-card">
+        <div class="math-avatar">ب</div>
+        <div class="math-info">
+          <div class="math-era">973 – 1048 CE · Khwarezm</div>
+          <div class="math-name">Al-Biruni</div>
+          <div class="math-desc">Universal genius who calculated the Earth's radius with stunning accuracy using only geometry and observation.</div>
+        </div>
+      </div>
+      <div class="mathematician-card">
+        <div class="math-avatar">ع</div>
+        <div class="math-info">
+          <div class="math-era">1048 – 1131 CE · Nishapur</div>
+          <div class="math-name">Omar Khayyam</div>
+          <div class="math-desc">Poet and mathematician who solved cubic equations geometrically and reformed the Persian calendar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="newsletter-icon">📬</div>
+    <h2 class="section-title">The Math with Adil Newsletter</h2>
+    <p>Join thousands of curious minds receiving weekly stories from the world of mathematics — history, facts, discoveries, and academic resources delivered to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Your email address…"/>
+      <button class="btn-primary" onclick="handleSubscribe()">Subscribe →</button>
+    </div>
+    <p class="newsletter-note">No spam. Unsubscribe anytime. Loved by students in 40+ countries.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-badge">
+        <span class="orbit-dot orbit-dot-1"></span>
+        <span class="orbit-dot orbit-dot-2"></span>
+        <span class="orbit-dot orbit-dot-3"></span>
+        <div class="about-badge-inner">
+          <div class="symbol">∑</div>
+          <div class="label">Math with Adil</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-label">The Vision</div>
+      <h2 class="section-title">Making Math Human Again</h2>
+      <p>Math with Adil was born from a simple belief: mathematics is not a dry subject of rules and formulas — it is one of humanity's greatest stories. A story of brilliant minds, cultural exchanges, and breathtaking discoveries that span 4,000 years.</p>
+      <p>This platform is built for everyone who has ever felt that mathematics was too cold, too abstract, or too difficult. We bring the human story back to mathematics — its history, its beauty, and its relevance to every aspect of modern life.</p>
+
+      <div class="values-list">
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <div>
+            <div class="value-title">Intellectual Curiosity</div>
+            <div class="value-desc">Every article is designed to spark wonder, not just deliver information.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <div>
+            <div class="value-title">Cultural Inclusivity</div>
+            <div class="value-desc">We celebrate mathematical contributions from all civilizations, especially the Islamic Golden Age.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">✦</div>
+          <div>
+            <div class="value-title">Academic Excellence</div>
+            <div class="value-desc">Free, high-quality academic resources for every Pakistani student — from 9th class to MSc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE COURSES -->
+<section class="courses-section" id="courses">
+  <div class="courses-inner reveal">
+    <span class="coming-soon-badge">Coming Soon</span>
+    <h2 class="section-title">Online Courses</h2>
+    <p style="color:var(--white-dim);font-size:15px;line-height:1.8;">Premium, structured online courses are in development. From beginner-friendly introductions to university-level deep dives — taught with the same passion and storytelling that defines Math with Adil.</p>
+  </div>
+
+  <div class="courses-teaser-grid reveal">
+    <div class="course-teaser">
+      <div class="course-icon">📜</div>
+      <div class="course-title">History of Mathematics</div>
+      <div class="course-desc">A complete narrative journey from Babylon to the 21st century — 12 modules.</div>
+    </div>
+    <div class="course-teaser">
+      <div class="course-icon">🕌</div>
+      <div class="course-title">Islamic Golden Age Mathematics</div>
+      <div class="course-desc">Deep dive into 600 years of Muslim mathematical genius — 8 modules.</div>
+    </div>
+    <div class="course-teaser">
+      <div class="course-icon">📐</div>
+      <div class="course-title">Matric Mathematics Mastery</div>
+      <div class="course-desc">Complete 9th & 10th class curriculum with video explanations — board exam focused.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:16px;">
+        <div class="logo-symbol">A</div>
+        <div class="logo-text">
+          <span class="brand">Math with Adil</span>
+          <span class="sub">Where Math Becomes a Story</span>
+        </div>
+      </div>
+      <p>A global mathematics media platform dedicated to making the beauty, history, and wonder of mathematics accessible to every curious mind — from school students in Pakistan to lifelong learners worldwide.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="YouTube">▶</a>
+        <a href="#" class="social-link" title="Instagram">◉</a>
+        <a href="#" class="social-link" title="Twitter/X">✕</a>
+        <a href="#" class="social-link" title="Facebook">f</a>
+        <a href="#" class="social-link" title="Pinterest">P</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul>
+        <li><a href="#">History of Mathematics</a></li>
+        <li><a href="#">Famous Mathematicians</a></li>
+        <li><a href="#">Islamic Golden Age</a></li>
+        <li><a href="#">Real-Life Math</a></li>
+        <li><a href="#">AI & Mathematics</a></li>
+        <li><a href="#">Math Stories</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Academics</h4>
+      <ul>
+        <li><a href="#">9th Class Mathematics</a></li>
+        <li><a href="#">10th Class Mathematics</a></li>
+        <li><a href="#">FSc Part I Math</a></li>
+        <li><a href="#">FSc Part II Math</a></li>
+        <li><a href="#">BSc Mathematics</a></li>
+        <li><a href="#">MSc Mathematics</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Past Papers</a></li>
+        <li><a href="#">Formula Sheets</a></li>
+        <li><a href="#">MCQ Practice</a></li>
+        <li><a href="#">Video Lessons</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <span class="gold">Math with Adil</span>. Crafted with passion for mathematics.</p>
+    <p>Inspiring curious minds <span class="gold">worldwide</span>.</p>
+  </div>
+</footer>
+
+</div><!-- end #mainSite -->
+
+<!-- ============================================================
+     ARTICLE OVERLAY
+     ============================================================ -->
+<div class="article-overlay" id="articleOverlay">
+  <nav style="position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:1001;display:flex;align-items:center;padding:0 5%;">
+    <button class="article-back" onclick="closeArticle()">← Back to Math with Adil</button>
+    <div style="flex:1;text-align:center;">
+      <div id="articleProgressLabel" style="font-size:12px;color:var(--white-dim);"></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button class="btn-search" style="font-size:13px;" title="Share">⤴</button>
+    </div>
+  </nav>
+
+  <div class="article-page" id="articleContent">
+    <!-- content injected by JS -->
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ---- CANVAS MATH ANIMATION ---- */
+const canvas = document.getElementById('mathCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const symbols = ['π', 'Σ', '∫', '∞', '√', 'φ', 'θ', 'Δ', 'λ', '∂', 'ℕ', 'ℝ', '≠', '≈', '∴', '∀', '∃'];
+const particles = [];
+
+for (let i = 0; i < 30; i++) {
+  particles.push({
+    x: Math.random() * 1200,
+    y: Math.random() * 900,
+    symbol: symbols[Math.floor(Math.random() * symbols.length)],
+    size: Math.random() * 20 + 12,
+    speed: Math.random() * 0.4 + 0.1,
+    opacity: Math.random() * 0.4 + 0.1,
+    direction: Math.random() * Math.PI * 2
+  });
+}
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.y -= p.speed * 0.5;
+    p.x += Math.sin(p.direction + Date.now() * 0.001) * 0.3;
+    if (p.y < -40) { p.y = canvas.height + 40; p.x = Math.random() * canvas.width; }
+    ctx.save();
+    ctx.font = `${p.size}px 'Playfair Display', serif`;
+    ctx.fillStyle = `rgba(201, 168, 76, ${p.opacity})`;
+    ctx.fillText(p.symbol, p.x, p.y);
+    ctx.restore();
+  });
+  requestAnimationFrame(animateCanvas);
+}
+
+animateCanvas();
+
+/* ---- PROGRESS BAR ---- */
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / docH) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+/* ---- THEME TOGGLE ---- */
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  if (html.dataset.theme === 'dark') {
+    html.dataset.theme = 'light';
+    btn.textContent = '🌙';
+  } else {
+    html.dataset.theme = 'dark';
+    btn.textContent = '☀️';
+  }
+}
+
+/* ---- SEARCH ---- */
+function toggleSearch() {
+  const overlay = document.getElementById('searchOverlay');
+  overlay.classList.toggle('active');
+  if (overlay.classList.contains('active')) {
+    setTimeout(() => document.getElementById('searchInput').focus(), 100);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('searchOverlay').classList.remove('active');
+    closeArticle();
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    toggleSearch();
+  }
+});
+
+function doSearch(el) {
+  document.getElementById('searchInput').value = el.textContent;
+}
+
+/* ---- MOBILE NAV ---- */
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+/* ---- ACADEMIC TABS ---- */
+function switchAcTab(btn, panel) {
+  document.querySelectorAll('.ac-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.academic-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + panel).classList.add('active');
+}
+
+/* ---- SHOW HOME ---- */
+function showHome() {
+  closeArticle();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---- ARTICLE SYSTEM ---- */
+const articles = {
+  algebra: {
+    tag: 'Islamic Golden Age',
+    title: 'Al-Khwarizmi: The Man Who Gave the World Algebra',
+    date: 'May 2025',
+    readTime: '8 min read',
+    body: `
+      <p>In the year 830 CE, a scholar sat in the House of Wisdom in Baghdad — the greatest intellectual institution of the medieval world — and began writing a book that would permanently transform human civilization. His name was Muhammad ibn Musa al-Khwarizmi, and the book was called <em>Al-Kitab al-mukhtasar fi hisab al-jabr wal-muqabala</em> — "The Compendious Book on Calculation by Completion and Balancing."</p>
+      <div class="highlight">From the two words in that title — <em>al-jabr</em> — the entire Western mathematical tradition took the word <em>algebra</em>.</div>
+      <h2>Who Was Al-Khwarizmi?</h2>
+      <p>Born around 780 CE in the region of Khwarezm (modern-day Uzbekistan), Al-Khwarizmi came to Baghdad and became a scholar at the famous Bayt al-Hikma, the House of Wisdom established by Caliph Harun al-Rashid and expanded under al-Ma'mun. There, alongside scholars from Greek, Persian, Indian, and Jewish traditions, he absorbed and synthesized the mathematical knowledge of the ancient world.</p>
+      <h2>The Birth of Algebra</h2>
+      <p>Before Al-Khwarizmi, mathematical problems were solved rhetorically — described in words, without symbols or systematic methods. His revolutionary contribution was to create a general, systematic method for solving linear and quadratic equations. He defined two operations — al-jabr (adding equal quantities to both sides of an equation) and al-muqabala (subtracting equal quantities) — that form the foundation of what we now call algebra.</p>
+      <div class="formula">ax² + bx + c = 0 → The quadratic equation, born from al-jabr</div>
+      <h2>The Gift of Algorithms</h2>
+      <p>Al-Khwarizmi also wrote a book on arithmetic introducing Hindu-Arabic numerals to the Islamic world and later to Europe. The Latin translation of his name — <em>Algoritmi</em> — gave us the word <em>algorithm</em>. Every time you use a navigation app, stream music, or search the web, you are using something descended from Al-Khwarizmi's mathematical revolution.</p>
+      <h2>His Living Legacy</h2>
+      <p>The two words that define the modern computational world — <strong>algebra</strong> and <strong>algorithm</strong> — both trace their etymological roots directly to a single scholar who lived in Baghdad twelve centuries ago. Perhaps no other mathematician has had a more profound and lasting impact on practical human life.</p>
+      <p>Al-Khwarizmi reminds us that mathematics is not the exclusive property of any one civilization or era — it is humanity's shared inheritance, built across centuries and continents by minds driven by curiosity and a love of truth.</p>
+    `
+  },
+  euler: {
+    tag: 'Famous Mathematicians',
+    title: "Euler's Identity: The Most Beautiful Equation in Mathematics",
+    date: 'April 2025',
+    readTime: '6 min read',
+    body: `
+      <p>In 1748, Leonhard Euler — perhaps the most prolific mathematician in history — published an equation so elegant that mathematicians still debate whether anything else in all of mathematics can rival its beauty.</p>
+      <div class="formula">e^(iπ) + 1 = 0</div>
+      <p>Five numbers. Five of the most fundamental constants in all of mathematics, connected by a single, breathtaking relationship. The physicist Richard Feynman called it "the most remarkable formula in mathematics." Euler's Identity connects:</p>
+      <h2>The Five Constants</h2>
+      <p><strong>e</strong> (Euler's number ≈ 2.718) — the base of natural logarithms, found in growth, decay, and probability. <strong>i</strong> (imaginary unit) — the square root of −1, the foundation of complex numbers. <strong>π</strong> (pi ≈ 3.14159) — the ratio of a circle's circumference to its diameter. <strong>1</strong> — the multiplicative identity. <strong>0</strong> — the additive identity, the number that represents nothing.</p>
+      <div class="highlight">"Like a Shakespearean sonnet that captures the very essence of love, or a painting that brings out the beauty of the human form that is far more than just skin deep, Euler's Equation reaches down into the very depths of existence." — Keith Devlin</div>
+      <h2>Who Was Euler?</h2>
+      <p>Leonhard Euler (1707–1783) was Swiss by birth but spent most of his working life in St. Petersburg and Berlin. He was blinded in one eye by the age of 28 and completely blind by 59 — yet he continued producing mathematics at an astonishing rate, dictating to scribes. He published over 800 works, more than any other mathematician in history.</p>
+    `
+  },
+  fibonacci: {
+    tag: 'Number Theory',
+    title: 'The Golden Ratio: How Nature Uses Mathematics',
+    date: 'May 18, 2025',
+    readTime: '7 min read',
+    body: `
+      <p>Look at a sunflower. Count the spirals going clockwise: you'll find 34. Count the spirals going counter-clockwise: you'll find 55. Now divide 55 by 34. You get 1.6176… — almost exactly the golden ratio φ (phi).</p>
+      <div class="formula">φ = (1 + √5) / 2 ≈ 1.6180339887...</div>
+      <p>This number appears with uncanny frequency throughout nature, art, architecture, and mathematics. It has captivated thinkers for 2,400 years, from ancient Greek geometers to Renaissance painters to modern biologists.</p>
+      <h2>The Fibonacci Connection</h2>
+      <p>In 1202, Leonardo of Pisa (known as Fibonacci) introduced Europe to a sequence of numbers: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89… Each number is the sum of the two before it. As you go further into the sequence, the ratio between consecutive numbers converges, with breathtaking precision, to the golden ratio φ.</p>
+      <h2>Nature's Favorite Number</h2>
+      <p>Why does nature use the golden ratio? The answer has to do with optimal packing. In a sunflower or a pinecone, seeds arrange themselves in Fibonacci spirals because this creates the most efficient use of space — each new seed is placed at an angle of 137.5 degrees from the last (the "golden angle"), which is derived directly from φ. Nature, through the process of evolution, discovered this optimal geometry millions of years before mathematicians did.</p>
+      <div class="highlight">The golden ratio is not just beautiful to human eyes — it is nature's solution to the problem of packing as many seeds as possible into a finite space.</div>
+    `
+  },
+  infinity: {
+    tag: 'Math Stories',
+    title: "Hilbert's Hotel: A Paradox That Breaks Your Brain",
+    date: 'May 5, 2025',
+    readTime: '5 min read',
+    body: `
+      <p>Imagine a hotel with infinitely many rooms, numbered 1, 2, 3, 4… and going on forever. Every single room is occupied. A new guest arrives at the front desk. Is there room?</p>
+      <p>Common sense says no. But mathematics — specifically, the mathematics of infinity developed by Georg Cantor and popularized through a thought experiment by David Hilbert — says <em>yes</em>.</p>
+      <h2>Making Room in a Full Infinite Hotel</h2>
+      <p>The solution: ask every current guest to move from their room (n) to the next room (n+1). The guest in room 1 moves to room 2, the guest in room 2 moves to room 3, and so on. Since the hotel has infinitely many rooms, no guest is ever left without a room — and room 1 is now empty for the new arrival.</p>
+      <div class="highlight">Infinity plus one is still infinity. ∞ + 1 = ∞</div>
+      <h2>What About Infinitely Many New Guests?</h2>
+      <p>It gets stranger. If an infinite bus arrives with infinitely many new passengers, you can still accommodate them all. Ask every existing guest to move from room n to room 2n (room 1→2, room 2→4, room 3→6…). This frees up all the odd-numbered rooms — infinitely many of them — for the new arrivals.</p>
+      <h2>Cantor's Shocking Discovery</h2>
+      <p>Hilbert's Hotel illustrates Georg Cantor's discovery that infinity is not a single thing — there are different sizes of infinity. The infinity of whole numbers and the infinity of even numbers are the same size. But the infinity of real numbers (all decimals) is a strictly larger infinity than the infinity of whole numbers. This shattered 19th-century mathematics.</p>
+    `
+  }
+};
+
+function openArticle(id) {
+  const article = articles[id];
+  if (!article) return;
+
+  const content = document.getElementById('articleContent');
+  content.innerHTML = `
+    <button class="article-back" onclick="closeArticle()">← Back to Math with Adil</button>
+    <span class="article-tag">${article.tag}</span>
+    <h1>${article.title}</h1>
+    <div class="article-info">
+      <span>📅 ${article.date}</span>
+      <span class="dot"></span>
+      <span>⏱ ${article.readTime}</span>
+      <span class="dot"></span>
+      <span>✍️ Adil</span>
+      <span class="dot"></span>
+      <span style="color:var(--gold);">Share ⤴</span>
+    </div>
+    <div class="article-body">${article.body}</div>
+    <div style="margin-top:60px;padding-top:40px;border-top:1px solid var(--border);">
+      <div class="section-label">Continue Reading</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;">
+        ${Object.entries(articles).filter(([k]) => k !== id).slice(0,2).map(([k, a]) => `
+          <div onclick="openArticle('${k}')" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;cursor:pointer;transition:all 0.3s ease;">
+            <div style="font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">${a.tag}</div>
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:600;">${a.title}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div style="margin-top:60px;padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
+      <div style="font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:12px;">Leave a Comment</div>
+      <textarea style="width:100%;background:var(--black-4);border:1px solid var(--border);border-radius:6px;padding:16px;color:var(--white);font-family:var(--font-body);font-size:14px;resize:vertical;min-height:100px;outline:none;transition:border-color 0.3s;" placeholder="Share your thoughts on this article…" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      <button class="btn-primary" style="margin-top:12px;" onclick="alert('Comment feature coming soon!')">Post Comment →</button>
+    </div>
+  `;
+
+  document.getElementById('articleOverlay').classList.add('open');
+  document.getElementById('articleProgressLabel').textContent = article.title.substring(0, 50) + '…';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('articleOverlay').scrollTop = 0;
+}
+
+function closeArticle() {
+  document.getElementById('articleOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ---- NEWSLETTER ---- */
+function handleSubscribe() {
+  const input = document.querySelector('.newsletter-input');
+  if (input.value && input.value.includes('@')) {
+    input.value = '';
+    input.placeholder = '✓ You\'re subscribed! Welcome to Math with Adil.';
+    setTimeout(() => input.placeholder = 'Your email address…', 4000);
+  } else {
+    input.style.borderColor = 'var(--gold)';
+    input.placeholder = 'Please enter a valid email…';
+    setTimeout(() => { input.placeholder = 'Your email address…'; input.style.borderColor = ''; }, 2500);
+  }
+}
+
+/* ---- INTERSECTION OBSERVER (reveal animation) ---- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ---- SMOOTH SCROLL TO HASH ---- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
